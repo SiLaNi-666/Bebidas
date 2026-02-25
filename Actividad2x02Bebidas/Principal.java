@@ -125,15 +125,94 @@ public class Principal {
 				System.out.println("Se han insertado " + cantRefrescos + " refrescos en el inventario");
 				System.out.println("Se han insertado " + cantFermentadas + " bebidas fermentadas en el inventario");
 				System.out.println("Se han insertado " + cantDestiladas + " bebidas destiladas en el inventario");
-
+				
+				break;
 			case 2:
 
-			case 3:
+				String contenidoInventario = inventario.toString();
 
+				// 1.Consultar el contenido del inventario (haya o no haya bebidas)
+				System.out.println(contenidoInventario);
+
+				// Ahora si hay bebidas, (si NO está vacio), contador para contar
+				// cuantas bebidas hay en el inventario
+				if (!contenidoInventario.equals("El inventario está vacio")) {
+					int contador = 0;
+
+					for (Bebida b : inventario.getBebida()) {
+						if (b != null) {
+							contador++;
+						}
+					}
+
+					// El for de arriba es lo mismo que si se hace lo siguiente:
+					/*
+					 * Bebida[] lista = miInventario.getBebida(); 
+					 * for (int i = 0; i < lista.length; i++) { 
+					   		Bebida b = lista[i]; // Tienes que sacar tú el objeto del array manualmente 
+					   		if (b != null) { 
+					   		System.out.println(b); 
+					   		} 
+					   	}
+					 */
+
+					System.out.println("Se han consultado " + contador + " bebidas del inventario");
+				}
+				
+				break;
+			case 3:
+				// IMPORTANTE QUE SEA .consultarRefrescos
+				String refrescosInventario = inventario.consultarRefrescos();
+
+				// 1. Consultar los refrescos del inventario
+				System.out.println(refrescosInventario);
+
+				// Comprobar que no esté vacío y si no lo está, contar cuantas hay
+				if (!refrescosInventario.equals("No hay refrescos en el inventario")) {
+					int contador = 0;
+					for (Bebida b : inventario.getBebida()) {
+						if (b != null && b instanceof Refresco) {
+							contador++;
+						}
+					}
+					System.out.println("Se han consultado " + contador + " refrescos del inventario");
+				}
+				
+				break;
 			case 4:
 
+				String fermentadasInventario = inventario.consultarFermentadas();
+
+				System.out.println(fermentadasInventario);
+
+				if (!fermentadasInventario.equals("No hay bebidas fermentadas en el inventario")) {
+					int contador = 0;
+					for (Bebida b : inventario.getBebida()) {
+						if (b != null && b instanceof BebidaFermentada) {
+							contador++;
+						}
+					}
+					System.out.println("Se han consultado " + contador + " bebidas fermentadas del inventario");
+				}
+				
+				break;
 			case 5:
 
+				String destiladasInventario = inventario.consultarDestiladas();
+
+				System.out.println(destiladasInventario);
+
+				if (!destiladasInventario.equals("No hay bebidas destiladas en el inventario")) {
+					int contador = 0;
+					for (Bebida b : inventario.getBebida()) {
+						if (b != null && b instanceof BebidaDestilada) {
+							contador++;
+						}
+					}
+					System.out.println("Se han consultado " + contador + " bebidas destiladas del inventario");
+				}
+				
+				break;
 			case 6:
 
 			case 7:
